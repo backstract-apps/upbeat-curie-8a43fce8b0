@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: upbeat-curie-8a43fce8b0-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-west-2-backstractelb-3a0c78-coll-fe796b0d54994bb19647c766d3395e22
+      backendRefs:
+        - name: upbeat-curie-8a43fce8b0-srv
+          port: 80
